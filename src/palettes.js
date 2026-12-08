@@ -5,9 +5,17 @@
    this ramp, so every colour on screen comes from these stops.
    `accent` is the UI colour for links and markers; `solid` is
    the single colour shown when WebGL is unavailable. All
-   `accent` values clear 7:1 against `ramp[0]`. */
+   `accent` values clear 7:1 against `ramp[0]`. Graphite is the
+   site's scheme; the others stay available in the switcher. */
 
 export const PALETTES = [
+  {
+    id: 'graphite',
+    name: 'Graphite',
+    ramp: ['#040506', '#13171d', '#38414d', '#8a95a5', '#dde3ea'],
+    accent: '#cdd6e2',
+    solid: '#1a1f26'
+  },
   {
     id: 'harbor',
     name: 'Harbor',
@@ -35,21 +43,15 @@ export const PALETTES = [
     ramp: ['#06040d', '#190d34', '#472376', '#ad5bbd', '#ffc9e9'],
     accent: '#e6a2e0',
     solid: '#1f1142'
-  },
-  {
-    id: 'fog',
-    name: 'Fog',
-    ramp: ['#040506', '#13171d', '#38414d', '#8a95a5', '#dde3ea'],
-    accent: '#cdd6e2',
-    solid: '#1a1f26'
   }
 ];
 
-export const DEFAULT_PALETTE = PALETTES[0].id;
+export const DEFAULT_PALETTE = 'graphite';
 export const STORAGE_KEY = 'cw-palette';
 
 export function findPalette(id) {
-  return PALETTES.find((palette) => palette.id === id) || PALETTES[0];
+  return PALETTES.find((palette) => palette.id === id)
+    || PALETTES.find((palette) => palette.id === DEFAULT_PALETTE);
 }
 
 export function hexToRgb(hex) {
