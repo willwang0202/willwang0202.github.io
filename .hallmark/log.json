@@ -5,5 +5,12 @@
     "theme": "studied-DNA",
     "enrichment": "Original SVG circular instrument and project schematic",
     "brief": "White techno profile with recessed surfaces, precise data graphics, and restrained vermilion"
+  },
+  {
+    "date": "2026-12-08",
+    "macrostructure": "Full-bleed hero over a reed grid; section names in reeds 1-3, content in reeds 5-12",
+    "theme": "Light behind reeded glass",
+    "enrichment": "WebGL domain-warped FBM fluid refracted through 12 reeds, five switchable schemes",
+    "brief": "React + WebGL background: three-layer FBM with two-stage domain warping, about 12 reeded glass strips with per-reed refraction, fixed shading for the logo and copy, 30 fps, reduced-motion and solid-colour fallbacks"
   }
 ]
