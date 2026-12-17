@@ -1,0 +1,413 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #root .stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #root .line {
+      position: absolute;
+      left: 192px;
+      top: 118px;
+      width: 1480px;
+      font-family: Inter, sans-serif;
+      font-weight: 700;
+      font-size: 60px;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: #1f2d2b;
+    }
+    #root .w {
+      display: inline-block;
+    }
+    #root .hl {
+      color: #e2490f;
+    }
+    #root .label {
+      position: absolute;
+      font-family: Inter, sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      line-height: 1;
+      color: #1f2d2b;
+      white-space: nowrap;
+    }
+    #root .right {
+      transform: translateX(-100%);
+    }
+    #root .label .in {
+      display: inline-block;
+    }
+    #root .center {
+      transform: translateX(-50%);
+    }
+  </style>
+
+  <div id="root" data-composition-id="graph" data-width="1920" data-height="1080">
+    <svg class="stage" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-allow-overflow data-layout-ignore>
+      <!-- Axes and curve: identical to the last frame of the mountain scene -->
+      <line x1="250" y1="900" x2="250" y2="372" stroke="#1f2d2b" stroke-width="4" stroke-linecap="round" />
+      <line x1="250" y1="900" x2="1740" y2="900" stroke="#1f2d2b" stroke-width="4" stroke-linecap="round" />
+      <polygon points="250,352 238,380 262,380" fill="#1f2d2b" />
+      <polygon points="1760,900 1732,888 1732,912" fill="#1f2d2b" />
+      <path id="g-curve" fill="none" stroke="#1f2d2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="" />
+      <line id="g-tick" x1="990" y1="900" x2="990" y2="916" stroke="#1f2d2b" stroke-width="4" stroke-linecap="round" opacity="0" />
+
+      <!-- The real walker: its trail, its hops, the slope it feels -->
+      <g id="g-main">
+        <g id="g-arcs"></g>
+        <g id="g-trail"></g>
+        <g id="g-ticks" opacity="0">
+          <line id="g-tick-steep" x1="-70" y1="0" x2="70" y2="0" stroke="#e2490f" stroke-width="5" stroke-linecap="round" />
+          <line id="g-tick-flat" x1="-70" y1="0" x2="70" y2="0" stroke="#e2490f" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g id="g-tangent" opacity="0">
+          <line x1="-150" y1="0" x2="150" y2="0" stroke="#e2490f" stroke-width="5" stroke-linecap="round" />
+          <polygon points="170,0 146,-13 146,13" fill="#e2490f" />
+        </g>
+        <circle id="g-dot" r="14" fill="#e2490f" />
+      </g>
+
+      <!-- Step size too big: bounces across the valley, higher each time -->
+      <g id="g-over" opacity="0">
+        <g id="g-over-arcs"></g>
+        <circle id="g-over-dot" r="13" fill="#e6eae6" stroke="#1f2d2b" stroke-width="4" />
+      </g>
+
+      <!-- Step size too small: barely moves -->
+      <g id="g-small" opacity="0">
+        <g id="g-small-arcs"></g>
+        <circle id="g-small-dot" r="13" fill="#e6eae6" stroke="#1f2d2b" stroke-width="4" />
+      </g>
+    </svg>
+
+    <!-- Axis labels -->
+    <div id="g-ylab" class="clip label" data-start="3.4" data-duration="21.6" data-track-index="3" style="left: 274px; top: 340px">
+      <span class="in">how wrong</span>
+    </div>
+    <div id="g-xlab" class="clip label right" data-start="3.9" data-duration="21.1" data-track-index="4" style="left: 1722px; top: 842px">
+      <span class="in">the guess</span>
+    </div>
+    <div id="g-low" class="clip label center" data-start="4.4" data-duration="20.0" data-track-index="5" style="left: 465px; top: 924px">
+      <span class="in">too low</span>
+    </div>
+    <div id="g-right" class="clip label center" data-start="4.8" data-duration="19.6" data-track-index="6" style="left: 990px; top: 924px">
+      <span class="in">right answer</span>
+    </div>
+    <div id="g-high" class="clip label center" data-start="4.6" data-duration="19.8" data-track-index="7" style="left: 1515px; top: 924px">
+      <span class="in">too high</span>
+    </div>
+
+    <!-- Step-size labels -->
+    <div id="g-steep" class="clip label center" data-start="11.4" data-duration="2.9" data-track-index="8" style="left: 600px; top: 534px">
+      <span class="in">steep: big step</span>
+    </div>
+    <div id="g-flat" class="clip label center" data-start="12.3" data-duration="2.0" data-track-index="9" style="left: 930px; top: 774px">
+      <span class="in">flat: tiny step</span>
+    </div>
+    <div id="g-big" class="clip label center" data-start="16.0" data-duration="2.2" data-track-index="8" style="left: 1025px; top: 418px">
+      <span class="in">too big</span>
+    </div>
+    <div id="g-tiny" class="clip label" data-start="19.0" data-duration="1.85" data-track-index="9" style="left: 420px; top: 436px">
+      <span class="in">too small</span>
+    </div>
+
+    <!-- Lines -->
+    <div id="g-l7" class="clip line" data-start="0.2" data-duration="2.75" data-track-index="1">
+      <div class="in">
+        <span class="w">Computers</span> <span class="w">learn</span> <span class="w">the</span> <span class="w">exact</span>
+        <span class="w">same</span> <span class="w">way.</span>
+      </div>
+    </div>
+    <div id="g-l8" class="clip line" data-start="3.1" data-duration="3.5" data-track-index="1">
+      <div class="in">
+        <span class="w">Height</span> <span class="w">=</span> <span class="w hl">how</span> <span class="w hl">wrong</span>
+        <span class="w">the</span> <span class="w">computer's</span> <span class="w">guess</span> <span class="w">is.</span>
+      </div>
+    </div>
+    <div id="g-l9" class="clip line" data-start="6.8" data-duration="3.8" data-track-index="1">
+      <div class="in">
+        <span class="w">The</span> <span class="w hl">slope</span> <span class="w">shows</span> <span class="w">which</span>
+        <span class="w">way</span> <span class="w">to</span> <span class="w">change</span> <span class="w">the</span>
+        <span class="w">guess.</span>
+      </div>
+    </div>
+    <div id="g-l10" class="clip line" data-start="10.8" data-duration="3.3" data-track-index="1">
+      <div class="in">
+        <span class="w">Steep</span> <span class="w">slope,</span> <span class="w">big</span> <span class="w">step.</span>
+        <span class="w">Flat</span> <span class="w">slope,</span> <span class="w">tiny</span> <span class="w">step.</span>
+      </div>
+    </div>
+    <div id="g-l11" class="clip line" data-start="14.3" data-duration="3.7" data-track-index="1">
+      <div class="in">
+        <span class="w">Steps</span> <span class="w hl">too</span> <span class="w hl">big?</span> <span class="w">You</span>
+        <span class="w">bounce</span> <span class="w">right</span> <span class="w">past</span> <span class="w">the</span>
+        <span class="w">bottom.</span>
+      </div>
+    </div>
+    <div id="g-l12" class="clip line" data-start="18.2" data-duration="2.5" data-track-index="1">
+      <div class="in">
+        <span class="w hl">Too</span> <span class="w hl">small?</span> <span class="w">You</span> <span class="w">barely</span>
+        <span class="w">move.</span>
+      </div>
+    </div>
+    <div id="g-l13" class="clip line" data-start="20.9" data-duration="3.6" data-track-index="1">
+      <div class="in">
+        <span class="w">Just</span> <span class="w">right:</span> <span class="w">the</span> <span class="w">guess</span>
+        <span class="w">settles</span> <span class="w">on</span> <span class="w">the</span> <span class="w hl">best</span>
+        <span class="w hl">answer.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const INK = "#1f2d2b";
+      const ACC = "#e2490f";
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (id) => document.getElementById(id);
+
+      // ---- One data module (same as the mountain scene) ----
+      const X = (g) => 990 + 175 * g;
+      const Y = (g) => 900 - 30 * g * g;
+      const SLOPE = (g) => (-60 * g) / 175;
+      const DEG = (g) => (Math.atan(SLOPE(g)) * 180) / Math.PI;
+      const walk = (g0, eta, n) => {
+        const out = [g0];
+        for (let i = 0; i < n; i++) out.push(out[i] - eta * 2 * out[i]);
+        return out;
+      };
+      const G = walk(-3, 0.15, 9); // just right: g -> 0.7 g
+      const OV = walk(-1.4, 1.08, 5); // too big: g -> -1.16 g
+      const SM = walk(-3.6, 0.01, 8); // too small: g -> 0.98 g
+
+      let d = "";
+      for (let i = 0; i <= 160; i++) {
+        const g = -4 + (8 * i) / 160;
+        d += (i ? "L" : "M") + X(g).toFixed(1) + " " + Y(g).toFixed(1);
+      }
+      $("g-curve").setAttribute("d", d);
+
+      // A hop is a jump along a quadratic arc from one point on the curve to the next.
+      const hopGeom = (ga, gb) => {
+        const x0 = X(ga), y0 = Y(ga), x1 = X(gb), y1 = Y(gb);
+        const h = 0.35 * Math.abs(x1 - x0) + 18;
+        return { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: Math.min(y0, y1) - h };
+      };
+      const hopAt = (k, u) => {
+        const a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u;
+        return [a * k.x0 + b * k.cx + c * k.x1, a * k.y0 + b * k.cy + c * k.y1];
+      };
+      const makeArc = (parent, ga, gb, id, opacity) => {
+        const k = hopGeom(ga, gb);
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("id", id);
+        p.setAttribute("d", `M${k.x0.toFixed(1)} ${k.y0.toFixed(1)} Q${k.cx.toFixed(1)} ${k.cy.toFixed(1)} ${k.x1.toFixed(1)} ${k.y1.toFixed(1)}`);
+        p.setAttribute("fill", "none");
+        p.setAttribute("stroke", INK);
+        p.setAttribute("stroke-width", "3");
+        p.setAttribute("stroke-linecap", "round");
+        p.setAttribute("stroke-opacity", String(opacity));
+        p.setAttribute("pathLength", "100");
+        p.setAttribute("stroke-dasharray", "100 120");
+        p.setAttribute("stroke-dashoffset", "110");
+        parent.appendChild(p);
+        return { el: p, k };
+      };
+      const makeDot = (parent, g, id) => {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("id", id);
+        c.setAttribute("cx", X(g).toFixed(1));
+        c.setAttribute("cy", Y(g).toFixed(1));
+        c.setAttribute("r", "9");
+        c.setAttribute("fill", INK);
+        c.setAttribute("opacity", "0");
+        parent.appendChild(c);
+        return c;
+      };
+
+      const arcs = [];
+      for (let i = 0; i < 9; i++) arcs.push(makeArc($("g-arcs"), G[i], G[i + 1], "g-arc-" + i, 0.55));
+      const trail = [];
+      for (let i = 0; i < 9; i++) trail.push(makeDot($("g-trail"), G[i], "g-trail-" + i));
+      const overArcs = [];
+      for (let i = 0; i < 5; i++) overArcs.push(makeArc($("g-over-arcs"), OV[i], OV[i + 1], "g-over-arc-" + i, 0.8));
+      const smallArcs = [];
+      for (let i = 0; i < 8; i++) smallArcs.push(makeArc($("g-small-arcs"), SM[i], SM[i + 1], "g-small-arc-" + i, 0.8));
+
+      // Short slope ticks: steep at the first step, flat near the bottom.
+      $("g-tick-steep").setAttribute("transform", `translate(${X(G[0]).toFixed(1)} ${Y(G[0]).toFixed(1)}) rotate(${DEG(G[0]).toFixed(2)})`);
+      $("g-tick-flat").setAttribute("transform", `translate(${X(G[4]).toFixed(1)} ${Y(G[4]).toFixed(1)}) rotate(${DEG(G[4]).toFixed(2)})`);
+
+      // ---- Schedules (scene seconds) ----
+      const MAIN = [
+        { i: 3, t0: 8.6, t1: 9.0 },
+        { i: 4, t0: 9.5, t1: 9.85 },
+        { i: 5, t0: 21.3, t1: 21.62 },
+        { i: 6, t0: 21.72, t1: 22.0 },
+        { i: 7, t0: 22.1, t1: 22.35 },
+        { i: 8, t0: 22.45, t1: 22.68 },
+      ];
+      const OVER = [0, 1, 2, 3, 4].map((i) => ({ i, t0: 14.9 + i * 0.5, t1: 14.9 + i * 0.5 + 0.42 }));
+      const SMALL = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ i, t0: 18.6 + i * 0.22, t1: 18.6 + i * 0.22 + 0.19 }));
+      const TAN = [
+        { i: 3, t0: 7.2, t1: 8.55 },
+        { i: 4, t0: 9.05, t1: 9.45 },
+        { i: 5, t0: 9.9, t1: 10.75 },
+      ];
+
+      const io2 = gsap.parseEase("power2.inOut");
+      const o3 = gsap.parseEase("power3.out");
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+      const dot = $("g-dot");
+      const overDot = $("g-over-dot");
+      const smallDot = $("g-small-dot");
+      const tangent = $("g-tangent");
+
+      // Moves one dot through a list of hops and draws each hop's arc as it flies.
+      function runHops(t, hops, pts, arcList, dotEl, startG, trailList) {
+        let pos = [X(startG), Y(startG)];
+        for (const h of hops) {
+          const a = arcList[h.i];
+          if (t >= h.t1) {
+            pos = [a.k.x1, a.k.y1];
+            a.el.setAttribute("stroke-dashoffset", "0");
+            if (trailList) trailList[h.i].setAttribute("opacity", "0.45");
+          } else if (t > h.t0) {
+            const u = io2((t - h.t0) / (h.t1 - h.t0));
+            pos = hopAt(a.k, u);
+            a.el.setAttribute("stroke-dashoffset", (110 * (1 - u)).toFixed(2));
+            if (trailList) trailList[h.i].setAttribute("opacity", "0.45");
+          } else {
+            a.el.setAttribute("stroke-dashoffset", "110");
+            if (trailList) trailList[h.i].setAttribute("opacity", "0");
+          }
+        }
+        dotEl.setAttribute("cx", pos[0].toFixed(2));
+        dotEl.setAttribute("cy", pos[1].toFixed(2));
+      }
+
+      function render(t) {
+        runHops(t, MAIN, G, arcs, dot, G[3], trail);
+        runHops(t, OVER, OV, overArcs, overDot, OV[0], null);
+        runHops(t, SMALL, SM, smallArcs, smallDot, SM[0], null);
+
+        let op = 0, sc = 1, ti = 3;
+        for (const m of TAN) {
+          if (t >= m.t0 && t < m.t1) {
+            const pin = clamp01((t - m.t0) / 0.35);
+            const pout = clamp01((m.t1 - t) / 0.12);
+            op = Math.min(clamp01(pin * 1.6), pout);
+            sc = 0.2 + 0.8 * o3(pin);
+            ti = m.i;
+          }
+        }
+        tangent.setAttribute(
+          "transform",
+          `translate(${X(G[ti]).toFixed(2)} ${Y(G[ti]).toFixed(2)}) rotate(${DEG(G[ti]).toFixed(2)}) scale(${sc.toFixed(3)} 1)`,
+        );
+        tangent.setAttribute("opacity", op.toFixed(3));
+      }
+
+      // The steps the hiker already took (trail 0-2) are on screen from the first frame.
+      for (let i = 0; i < 3; i++) trail[i].setAttribute("opacity", "0.45");
+
+      const tl = gsap.timeline({ paused: true });
+      const drive = { t: 0 };
+      tl.to(drive, { t: 25, duration: 25, ease: "none", onUpdate: () => render(drive.t) }, 0);
+
+      const wordsIn = (sel, at) =>
+        tl.fromTo(
+          sel + " .w",
+          { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" },
+          at,
+        );
+      const lineOut = (sel, at) =>
+        tl.fromTo(sel + " .in", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, at);
+      const labelIn = (sel, at) =>
+        tl.fromTo(sel + " .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, at);
+      const labelOut = (sel, at) =>
+        tl.fromTo(
+          sel + " .in",
+          { opacity: 1, filter: "blur(0px)" },
+          { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in", immediateRender: false },
+          at,
+        );
+
+      wordsIn("#g-l7", 0.2);
+      lineOut("#g-l7", 2.75);
+      wordsIn("#g-l8", 3.1);
+      lineOut("#g-l8", 6.4);
+      wordsIn("#g-l9", 6.8);
+      lineOut("#g-l9", 10.4);
+      wordsIn("#g-l10", 10.8);
+      lineOut("#g-l10", 13.9);
+      wordsIn("#g-l11", 14.3);
+      lineOut("#g-l11", 17.8);
+      wordsIn("#g-l12", 18.2);
+      lineOut("#g-l12", 20.5);
+      wordsIn("#g-l13", 20.9);
+      lineOut("#g-l13", 24.3);
+
+      // Height = how wrong; the guess runs left to right.
+      labelIn("#g-ylab", 3.4);
+      labelIn("#g-xlab", 3.9);
+      labelIn("#g-low", 4.4);
+      labelIn("#g-high", 4.6);
+      labelIn("#g-right", 4.8);
+      tl.fromTo("#g-tick", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.8);
+
+      // Step sizes so far: arcs for the hiker's three steps, then the steep / flat comparison.
+      [0, 1, 2].forEach((i) =>
+        tl.fromTo(
+          "#g-arc-" + i,
+          { strokeDashoffset: 110 },
+          { strokeDashoffset: 0, duration: 0.35, ease: "power2.inOut", immediateRender: false },
+          11.0 + i * 0.25,
+        ),
+      );
+      tl.fromTo("#g-ticks", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 11.3);
+      labelIn("#g-steep", 11.4);
+      labelIn("#g-flat", 12.3);
+      labelOut("#g-steep", 14.1);
+      labelOut("#g-flat", 14.1);
+      tl.fromTo("#g-ticks", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 14.1);
+
+      // Too big, then too small, while the real walker waits dimmed.
+      tl.fromTo("#g-main", { opacity: 1 }, { opacity: 0.16, duration: 0.3, ease: "power2.inOut" }, 14.3);
+      tl.fromTo("#g-over", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 14.55);
+      labelIn("#g-big", 16.0);
+      labelOut("#g-big", 18.0);
+      tl.fromTo("#g-over", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 18.1);
+      tl.fromTo("#g-small", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 18.3);
+      labelIn("#g-tiny", 19.0);
+      labelOut("#g-tiny", 20.65);
+      tl.fromTo("#g-small", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 20.8);
+      tl.fromTo("#g-main", { opacity: 0.16 }, { opacity: 1, duration: 0.35, ease: "power2.inOut", immediateRender: false }, 20.9);
+
+      // It settles: the right answer lights up.
+      tl.fromTo("#g-right .in", { color: INK }, { color: ACC, duration: 0.3, immediateRender: false }, 22.8);
+      tl.fromTo("#g-tick", { stroke: INK }, { stroke: ACC, duration: 0.3, immediateRender: false }, 22.8);
+
+      // Clear to the curve, the dots and the axis names for the next scene.
+      tl.fromTo("#g-arcs", { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, 23.9);
+      labelOut("#g-low", 24.1);
+      labelOut("#g-high", 24.1);
+      labelOut("#g-right", 24.15);
+      tl.fromTo("#g-tick", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 24.15);
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["graph"] = tl;
+    })();
+  </script>
+</template>

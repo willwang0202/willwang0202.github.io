@@ -1,0 +1,523 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #root .stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #root .line {
+      position: absolute;
+      left: 192px;
+      top: 118px;
+      width: 1480px;
+      font-family: Inter, sans-serif;
+      font-weight: 700;
+      font-size: 60px;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: #1f2d2b;
+    }
+    #root .w,
+    #root .ch {
+      display: inline-block;
+    }
+    #root .hl {
+      color: #e2490f;
+    }
+    #root .title {
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 400;
+      font-size: 96px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      width: 1536px;
+    }
+    #root .sub {
+      top: 228px;
+      font-size: 44px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="mountain" data-width="1920" data-height="1080">
+    <svg
+      class="stage"
+      id="m-svg"
+      viewBox="0 0 1920 1080"
+      width="1920"
+      height="1080"
+      data-layout-allow-overflow
+      data-layout-ignore
+    >
+      <defs>
+        <pattern id="m-dot-near" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+          <circle cx="5" cy="5" r="2.9" fill="#1f2d2b" />
+        </pattern>
+        <pattern id="m-dot-mid" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+          <circle cx="5" cy="5" r="1.7" fill="#1f2d2b" fill-opacity="0.6" />
+        </pattern>
+        <pattern id="m-dot-far" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+          <circle cx="5" cy="5" r="1.3" fill="#1f2d2b" fill-opacity="0.45" />
+        </pattern>
+        <filter id="m-fogblur" x="-40%" y="-120%" width="180%" height="340%">
+          <feGaussianBlur stdDeviation="30" />
+        </filter>
+      </defs>
+
+      <!-- The camera moves this group; everything in the world sits inside it -->
+      <g id="m-world">
+        <g id="m-far">
+          <path
+            fill="url(#m-dot-far)"
+            d="M-40 520 L140 400 L260 450 L420 352 L560 430 L700 382 L860 452 L1000 362 L1150 432 L1300 344 L1450 422 L1600 372 L1760 442 L1960 392 L1960 1120 L-40 1120 Z"
+          />
+        </g>
+        <g id="m-fog-back" filter="url(#m-fogblur)">
+          <ellipse id="m-fb1" cx="650" cy="520" rx="460" ry="50" fill="#e6eae6" fill-opacity="0.85" />
+          <ellipse id="m-fb2" cx="1350" cy="500" rx="520" ry="60" fill="#e6eae6" fill-opacity="0.85" />
+        </g>
+        <g id="m-mid">
+          <path
+            fill="url(#m-dot-mid)"
+            d="M-40 610 L200 528 L380 586 L600 506 L820 600 L1000 548 L1200 612 L1400 524 L1650 594 L1960 532 L1960 1120 L-40 1120 Z"
+          />
+        </g>
+
+        <!-- The valley the hiker walks down: y = 900 - 30 g^2, x = 990 + 175 g (paths set by the script) -->
+        <path id="m-fill" fill="url(#m-dot-near)" d="" />
+        <path
+          id="m-ridge-l"
+          fill="none"
+          stroke="#1f2d2b"
+          stroke-width="4"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          pathLength="100"
+          stroke-dasharray="100 120"
+          stroke-dashoffset="0"
+          d=""
+        />
+        <path
+          id="m-ridge-r"
+          fill="none"
+          stroke="#1f2d2b"
+          stroke-width="4"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          pathLength="100"
+          stroke-dasharray="100 120"
+          stroke-dashoffset="0"
+          d=""
+        />
+        <path id="m-curve" fill="none" stroke="#1f2d2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="" />
+
+        <!-- The goal, hidden in the fog at the valley floor -->
+        <g id="m-flag" opacity="0">
+          <line x1="1004" y1="900" x2="1004" y2="796" stroke="#1f2d2b" stroke-width="5" stroke-linecap="round" />
+          <polygon points="1006,798 1070,814 1006,832" fill="#e2490f" />
+        </g>
+
+        <!-- Graph axes, drawn in when the mountain becomes a chart -->
+        <g id="m-axes">
+          <line
+            id="m-yaxis"
+            x1="250"
+            y1="900"
+            x2="250"
+            y2="372"
+            stroke="#1f2d2b"
+            stroke-width="4"
+            stroke-linecap="round"
+            pathLength="100"
+            stroke-dasharray="100 120"
+            stroke-dashoffset="110"
+          />
+          <line
+            id="m-xaxis"
+            x1="250"
+            y1="900"
+            x2="1740"
+            y2="900"
+            stroke="#1f2d2b"
+            stroke-width="4"
+            stroke-linecap="round"
+            pathLength="100"
+            stroke-dasharray="100 120"
+            stroke-dashoffset="110"
+          />
+          <g id="m-heads" opacity="0">
+            <polygon points="250,352 238,380 262,380" fill="#1f2d2b" />
+            <polygon points="1760,900 1732,888 1732,912" fill="#1f2d2b" />
+          </g>
+        </g>
+
+        <g id="m-prints">
+          <ellipse id="m-print-0" rx="10" ry="4" fill="#1f2d2b" opacity="0" />
+          <ellipse id="m-print-1" rx="10" ry="4" fill="#1f2d2b" opacity="0" />
+          <ellipse id="m-print-2" rx="10" ry="4" fill="#1f2d2b" opacity="0" />
+        </g>
+        <g id="m-trail">
+          <circle id="m-trail-0" r="9" fill="#1f2d2b" opacity="0" />
+          <circle id="m-trail-1" r="9" fill="#1f2d2b" opacity="0" />
+          <circle id="m-trail-2" r="9" fill="#1f2d2b" opacity="0" />
+        </g>
+
+        <g id="m-fog-front" filter="url(#m-fogblur)">
+          <ellipse id="m-ff1" cx="990" cy="905" rx="560" ry="120" fill="#e6eae6" fill-opacity="0.94" />
+          <ellipse id="m-ff2" cx="700" cy="990" rx="420" ry="110" fill="#e6eae6" fill-opacity="0.94" />
+          <ellipse id="m-ff3" cx="1290" cy="960" rx="420" ry="110" fill="#e6eae6" fill-opacity="0.94" />
+          <ellipse id="m-ff4" cx="990" cy="790" rx="380" ry="80" fill="#e6eae6" fill-opacity="0.95" />
+          <ellipse id="m-ff5" cx="1060" cy="700" rx="430" ry="55" fill="#e6eae6" fill-opacity="0.8" />
+        </g>
+
+        <text
+          id="m-q"
+          x="990"
+          y="890"
+          text-anchor="middle"
+          font-family="Archivo Black"
+          font-size="140"
+          fill="#1f2d2b"
+          opacity="0"
+        >?</text>
+
+        <!-- "Feel the slope": a level reference and the tilt between it and the ground -->
+        <g id="m-level" opacity="0">
+          <line x1="0" y1="0" x2="150" y2="0" stroke="#1f2d2b" stroke-width="3" stroke-dasharray="9 8" />
+          <path id="m-level-arc" d="" fill="none" stroke="#1f2d2b" stroke-width="3" />
+        </g>
+        <g id="m-marker" opacity="0">
+          <line x1="-80" y1="0" x2="80" y2="0" stroke="#e2490f" stroke-width="8" stroke-linecap="round" />
+          <polygon points="100,0 74,-14 74,14" fill="#e2490f" />
+        </g>
+
+        <!-- The hiker: feet at the local origin, facing downhill (right) -->
+        <g id="m-hiker">
+          <g id="m-hiker-body">
+            <line id="m-leg-b" x1="0" y1="-50" x2="-10" y2="0" stroke="#1f2d2b" stroke-width="8" stroke-linecap="round" />
+            <line id="m-leg-f" x1="0" y1="-50" x2="10" y2="0" stroke="#1f2d2b" stroke-width="8" stroke-linecap="round" />
+            <line id="m-pole" x1="22" y1="-74" x2="36" y2="0" stroke="#1f2d2b" stroke-width="4" stroke-linecap="round" />
+            <rect x="-31" y="-100" width="20" height="42" rx="6" fill="#1f2d2b" />
+            <rect x="-14" y="-102" width="28" height="56" rx="12" fill="#e2490f" />
+            <line x1="5" y1="-90" x2="22" y2="-74" stroke="#e2490f" stroke-width="8" stroke-linecap="round" />
+            <circle cx="2" cy="-118" r="14" fill="#e2490f" />
+            <path d="M-10 -124 Q2 -142 14 -124 Z" fill="#1f2d2b" />
+            <line x1="-15" y1="-124" x2="20" y2="-124" stroke="#1f2d2b" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <circle id="m-dot" r="14" fill="#e2490f" opacity="0" />
+      </g>
+    </svg>
+
+    <div id="m-l1" class="clip line" data-start="0.25" data-duration="2.75" data-track-index="1">
+      <div class="in">
+        <span class="w">You're</span> <span class="w">lost</span> <span class="w">on</span> <span class="w">a</span>
+        <span class="w">foggy</span> <span class="w">mountain.</span>
+      </div>
+    </div>
+    <div id="m-l2" class="clip line" data-start="3.15" data-duration="2.8" data-track-index="1">
+      <div class="in">
+        <span class="w">Your</span> <span class="w">goal:</span> <span class="w">reach</span> <span class="w">the</span>
+        <span class="w hl">lowest</span> <span class="w hl">point.</span>
+      </div>
+    </div>
+    <div id="m-l3" class="clip line" data-start="6.1" data-duration="3.9" data-track-index="1">
+      <div class="in">
+        <span class="w">You</span> <span class="w">can't</span> <span class="w">see</span> <span class="w">it.</span>
+        <span class="w">But</span> <span class="w">you</span> <span class="w">can</span> <span class="w">feel</span>
+        <span class="w">the</span> <span class="w hl">slope.</span>
+      </div>
+    </div>
+    <div id="m-l4" class="clip line" data-start="10.15" data-duration="2.4" data-track-index="1">
+      <div class="in">
+        <span class="w">So</span> <span class="w">take</span> <span class="w">one</span> <span class="w">step</span>
+        <span class="w hl">downhill.</span>
+      </div>
+    </div>
+    <div id="m-l5" class="clip line" data-start="12.7" data-duration="2.4" data-track-index="1">
+      <div class="in">
+        <span class="w">Feel</span> <span class="w">again.</span> <span class="w">Step</span> <span class="w">again.</span>
+        <span class="w">Repeat.</span>
+      </div>
+    </div>
+    <div id="m-title" class="clip line title" data-start="15.25" data-duration="3.55" data-track-index="1">
+      <div class="in" id="m-title-in">That's gradient descent.</div>
+    </div>
+    <div id="m-sub" class="clip line sub" data-start="15.9" data-duration="2.9" data-track-index="2">
+      <div class="in">
+        <span class="w">gradient</span> <span class="w">=</span> <span class="w">slope</span> <span class="w">·</span>
+        <span class="w">descent</span> <span class="w">=</span> <span class="w">going</span> <span class="w">down</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const INK = "#1f2d2b";
+      const $ = (id) => document.getElementById(id);
+
+      // ---- One data module: the valley, its slope, and the steps ----
+      const X = (g) => 990 + 175 * g;
+      const Y = (g) => 900 - 30 * g * g;
+      const SLOPE = (g) => (-60 * g) / 175; // dY/dX on screen
+      const DEG = (g) => (Math.atan(SLOPE(g)) * 180) / Math.PI;
+      const ETA = 0.15; // step size: each step g -> g - ETA * 2g = 0.7 g
+      const G = [-3];
+      for (let i = 0; i < 3; i++) G.push(G[i] - ETA * 2 * G[i]);
+
+      const pts = (a, b, n) => {
+        const p = [];
+        for (let i = 0; i <= n; i++) {
+          const g = a + ((b - a) * i) / n;
+          p.push([X(g), Y(g)]);
+        }
+        return p;
+      };
+      const toD = (p) => p.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
+
+      const valley = pts(-4, 4, 160);
+      const leftOuter = pts(-4, -4.5, 10).concat([[165, 272], [128, 286], [80, 330], [30, 362], [-40, 384]]);
+      const rightOuter = pts(4, 4.5, 10).concat([[1812, 276], [1850, 290], [1892, 330], [1960, 356]]);
+      $("m-curve").setAttribute("d", toD(valley));
+      $("m-ridge-l").setAttribute("d", toD(leftOuter));
+      $("m-ridge-r").setAttribute("d", toD(rightOuter));
+      const fill = leftOuter
+        .slice()
+        .reverse()
+        .concat(valley.slice(1), rightOuter.slice(1), [[1960, 1120], [-40, 1120]]);
+      $("m-fill").setAttribute("d", toD(fill) + "Z");
+
+      for (let i = 0; i < 3; i++) {
+        $("m-print-" + i).setAttribute(
+          "transform",
+          `translate(${X(G[i]).toFixed(1)} ${(Y(G[i]) + 2).toFixed(1)}) rotate(${DEG(G[i]).toFixed(2)})`,
+        );
+        $("m-trail-" + i).setAttribute("cx", X(G[i]).toFixed(1));
+        $("m-trail-" + i).setAttribute("cy", Y(G[i]).toFixed(1));
+      }
+      $("m-dot").setAttribute("cx", X(G[3]).toFixed(1));
+      $("m-dot").setAttribute("cy", Y(G[3]).toFixed(1));
+
+      const a0 = Math.atan(SLOPE(G[0]));
+      $("m-level-arc").setAttribute("d", `M70 0 A70 70 0 0 1 ${(70 * Math.cos(a0)).toFixed(2)} ${(70 * Math.sin(a0)).toFixed(2)}`);
+      $("m-level").setAttribute("transform", `translate(${X(G[0]).toFixed(1)} ${Y(G[0]).toFixed(1)})`);
+
+      // ---- Things computed from time: camera, hiker, slope marker ----
+      const io1 = gsap.parseEase("power1.inOut");
+      const io2 = gsap.parseEase("power2.inOut");
+      const io3 = gsap.parseEase("power3.inOut");
+      const o3 = gsap.parseEase("power3.out");
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+      // A camera keyframe puts world point (cx, cy) at screen (960, 600) at scale s.
+      const CAM = [
+        { t0: 3.2, t1: 5.6, cx: 990, cy: 690, s: 1.1, e: io2 }, // ease toward the fogged valley
+        { t0: 6.1, t1: 7.4, cx: 654.5, cy: 514.2, s: 1.9, e: io3 }, // push in to the hiker's feet
+        { t0: 10.3, t1: 11.6, cx: 793.6, cy: 630, s: 1.4, e: io2 }, // pull back to follow the steps
+        { t0: 14.8, t1: 16.0, cx: 960, cy: 600, s: 1, e: io2 }, // home framing: the whole valley
+      ];
+      const STEPS = [
+        { t0: 10.75, t1: 11.35, a: 0, b: 1 },
+        { t0: 12.95, t1: 13.5, a: 1, b: 2 },
+        { t0: 14.05, t1: 14.6, a: 2, b: 3 },
+      ];
+      const MARKS = [
+        { i: 0, t0: 7.9, t1: 10.55 },
+        { i: 1, t0: 11.45, t1: 12.85 },
+        { i: 2, t0: 13.58, t1: 13.97 },
+        { i: 3, t0: 14.68, t1: 15.3 },
+      ];
+
+      const world = $("m-world");
+      const hiker = $("m-hiker");
+      const legF = $("m-leg-f");
+      const legB = $("m-leg-b");
+      const pole = $("m-pole");
+      const marker = $("m-marker");
+      const level = $("m-level");
+
+      function camAt(t) {
+        let c = { cx: 960, cy: 600, s: 1 };
+        for (const k of CAM) {
+          if (t <= k.t0) break;
+          const p = k.e(clamp01((t - k.t0) / (k.t1 - k.t0)));
+          c = { cx: c.cx + (k.cx - c.cx) * p, cy: c.cy + (k.cy - c.cy) * p, s: c.s + (k.s - c.s) * p };
+        }
+        return c;
+      }
+
+      function placeHiker(g, u, walking) {
+        const a = Math.atan(SLOPE(g));
+        const c = Math.cos(a);
+        const s = Math.sin(a);
+        const bob = walking ? -5 * Math.abs(Math.sin(Math.PI * 2 * u)) : 0;
+        hiker.setAttribute("transform", `translate(${X(g).toFixed(2)} ${(Y(g) + bob).toFixed(2)})`);
+        const d = walking ? 12 * Math.cos(Math.PI * 2 * u) : 12;
+        legF.setAttribute("x2", (d * c).toFixed(2));
+        legF.setAttribute("y2", (d * s - bob).toFixed(2));
+        legB.setAttribute("x2", (-d * c).toFixed(2));
+        legB.setAttribute("y2", (-d * s - bob).toFixed(2));
+        pole.setAttribute("y2", (36 * Math.tan(a) - bob).toFixed(2));
+      }
+
+      function render(t) {
+        const c = camAt(t);
+        world.setAttribute(
+          "transform",
+          `translate(${(960 - c.s * c.cx).toFixed(2)} ${(600 - c.s * c.cy).toFixed(2)}) scale(${c.s.toFixed(4)})`,
+        );
+
+        let g = G[0];
+        let u = 0;
+        let walking = false;
+        for (const st of STEPS) {
+          if (t >= st.t1) {
+            g = G[st.b];
+          } else if (t > st.t0) {
+            const e = io1((t - st.t0) / (st.t1 - st.t0));
+            g = G[st.a] + (G[st.b] - G[st.a]) * e;
+            u = e;
+            walking = true;
+            break;
+          } else break;
+        }
+        placeHiker(g, u, walking);
+
+        let op = 0;
+        let sc = 1;
+        let mi = 0;
+        for (const m of MARKS) {
+          if (t >= m.t0 && t < m.t1) {
+            const pin = clamp01((t - m.t0) / 0.3);
+            const pout = clamp01((m.t1 - t) / 0.15);
+            op = Math.min(clamp01(pin * 1.6), pout);
+            sc = 0.25 + 0.75 * o3(pin);
+            mi = m.i;
+          }
+        }
+        marker.setAttribute(
+          "transform",
+          `translate(${X(G[mi]).toFixed(2)} ${Y(G[mi]).toFixed(2)}) rotate(${DEG(G[mi]).toFixed(2)}) scale(${sc.toFixed(3)} 1)`,
+        );
+        marker.setAttribute("opacity", op.toFixed(3));
+        const lv = t >= 8.4 && t < 10.55 ? Math.min(clamp01((t - 8.4) / 0.3), clamp01((10.55 - t) / 0.15)) : 0;
+        level.setAttribute("opacity", lv.toFixed(3));
+      }
+
+      // ---- Timeline ----
+      const tl = gsap.timeline({ paused: true });
+      const drive = { t: 0 };
+      tl.to(drive, { t: 19, duration: 19, ease: "none", onUpdate: () => render(drive.t) }, 0);
+
+      // Fog drifts across the whole shot, then lifts.
+      const drift = [
+        ["#m-fb1", 0, 70],
+        ["#m-fb2", 0, -60],
+        ["#m-ff1", -30, 50],
+        ["#m-ff2", 0, 80],
+        ["#m-ff3", 0, -70],
+        ["#m-ff4", 20, -40],
+        ["#m-ff5", -40, 60],
+      ];
+      for (const [sel, a, b] of drift) {
+        tl.fromTo(sel, { x: a }, { x: b, duration: 16.6, ease: "none" }, 0);
+      }
+      tl.fromTo(["#m-fog-front", "#m-fog-back"], { y: 0, opacity: 1 }, { y: -170, opacity: 0, duration: 1.3, ease: "power2.inOut" }, 15.3);
+
+      // Words: per-word blur in, whole line blur out.
+      const wordsIn = (sel, at) =>
+        tl.fromTo(
+          sel + " .w",
+          { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" },
+          at,
+        );
+      const lineOut = (sel, at) =>
+        tl.fromTo(sel + " .in", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, at);
+
+      wordsIn("#m-l1", 0.25);
+      lineOut("#m-l1", 2.8);
+      wordsIn("#m-l2", 3.15);
+      lineOut("#m-l2", 5.75);
+      wordsIn("#m-l3", 6.1);
+      lineOut("#m-l3", 9.8);
+      wordsIn("#m-l4", 10.15);
+      lineOut("#m-l4", 12.35);
+      wordsIn("#m-l5", 12.7);
+      lineOut("#m-l5", 14.9);
+
+      // The "?" where the valley floor should be.
+      tl.fromTo("#m-q", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 3.7);
+      tl.fromTo("#m-q", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, 5.9);
+
+      // Footprints left behind at each step.
+      tl.fromTo("#m-print-0", { opacity: 0 }, { opacity: 0.6, duration: 0.2 }, 10.9);
+      tl.fromTo("#m-print-1", { opacity: 0 }, { opacity: 0.6, duration: 0.2 }, 13.1);
+      tl.fromTo("#m-print-2", { opacity: 0 }, { opacity: 0.6, duration: 0.2 }, 14.2);
+
+      // Title: letter by letter.
+      const titleEl = $("m-title-in");
+      const text = titleEl.textContent;
+      titleEl.textContent = "";
+      const accentFrom = text.indexOf("gradient");
+      const accentTo = accentFrom + "gradient descent".length;
+      for (let i = 0; i < text.length; i++) {
+        const sp = document.createElement("span");
+        sp.className = "ch" + (i >= accentFrom && i < accentTo ? " hl" : "");
+        sp.textContent = text[i] === " " ? "\u00a0" : text[i];
+        titleEl.appendChild(sp);
+      }
+      tl.fromTo(
+        "#m-title .ch",
+        { opacity: 0, filter: "blur(4px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.035, ease: "power2.out" },
+        15.25,
+      );
+      tl.fromTo(
+        "#m-sub .w",
+        { opacity: 0, color: "#a9b4b0" },
+        { opacity: 1, color: INK, duration: 0.25, stagger: 0.08, ease: "power1.out" },
+        15.9,
+      );
+      lineOut("#m-title", 18.6);
+      lineOut("#m-sub", 18.6);
+
+      // The mountain becomes a graph.
+      tl.fromTo("#m-far", { y: 0, opacity: 1 }, { y: 40, opacity: 0, duration: 0.7, ease: "power3.in" }, 16.3);
+      tl.fromTo("#m-mid", { y: 0, opacity: 1 }, { y: 40, opacity: 0, duration: 0.7, ease: "power3.in" }, 16.42);
+      tl.fromTo("#m-fill", { opacity: 1 }, { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 16.6);
+      tl.fromTo(["#m-ridge-l", "#m-ridge-r"], { strokeDashoffset: 0 }, { strokeDashoffset: 110, duration: 0.6, ease: "power2.in" }, 16.6);
+      tl.fromTo("#m-flag", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 15.7);
+      tl.fromTo("#m-flag", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 17.0);
+      tl.fromTo("#m-yaxis", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 17.0);
+      tl.fromTo("#m-xaxis", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 17.1);
+      tl.fromTo("#m-heads", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 17.6);
+      gsap.set("#m-hiker-body", { svgOrigin: "0 0" });
+      tl.fromTo("#m-hiker-body", { scale: 1 }, { scale: 0, duration: 0.4, ease: "power3.in" }, 17.3);
+      tl.fromTo(
+        "#m-dot",
+        { opacity: 0, scale: 0, transformOrigin: "50% 50%" },
+        { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" },
+        17.55,
+      );
+      tl.fromTo("#m-prints", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 17.4);
+      tl.fromTo(
+        "#m-trail circle",
+        { opacity: 0, scale: 0, transformOrigin: "50% 50%" },
+        { opacity: 0.45, scale: 1, duration: 0.3, stagger: 0.06, ease: "power2.out" },
+        17.45,
+      );
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["mountain"] = tl;
+    })();
+  </script>
+</template>

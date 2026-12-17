@@ -1,0 +1,409 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #root .stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #root .line {
+      position: absolute;
+      left: 192px;
+      top: 118px;
+      width: 1480px;
+      font-family: Inter, sans-serif;
+      font-weight: 700;
+      font-size: 60px;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: #1f2d2b;
+    }
+    #root .w {
+      display: inline-block;
+    }
+    #root .hl {
+      color: #e2490f;
+    }
+    #root .label {
+      position: absolute;
+      font-family: Inter, sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      line-height: 1;
+      color: #1f2d2b;
+      white-space: nowrap;
+    }
+    #root .right {
+      transform: translateX(-100%);
+    }
+    #root .label .in {
+      display: inline-block;
+    }
+    #root .num {
+      position: absolute;
+      top: 922px;
+      width: 120px;
+      margin-left: -60px;
+      text-align: center;
+      font-family: Inter, sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1;
+      color: #1f2d2b;
+      font-variant-numeric: tabular-nums;
+    }
+    #root .end {
+      position: absolute;
+      left: 360px;
+      width: 1200px;
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 400;
+      font-size: 84px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #1f2d2b;
+    }
+    #root .rule {
+      position: absolute;
+      left: 360px;
+      top: 432px;
+      width: 1300px;
+      font-family: Inter, sans-serif;
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 1.1;
+      color: #1f2d2b;
+    }
+  </style>
+
+  <div id="root" data-composition-id="recap" data-width="1920" data-height="1080">
+    <svg class="stage" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-allow-overflow data-layout-ignore>
+      <defs>
+        <pattern id="r-dot-near" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+          <circle cx="5" cy="5" r="2.9" fill="#1f2d2b" />
+        </pattern>
+        <pattern id="r-dot-mid" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+          <circle cx="5" cy="5" r="1.7" fill="#1f2d2b" fill-opacity="0.6" />
+        </pattern>
+      </defs>
+
+      <!-- Chart world: starts identical to the end of the graph scene -->
+      <g id="r-chart">
+        <line
+          id="r-yaxis"
+          x1="250"
+          y1="900"
+          x2="250"
+          y2="372"
+          stroke="#1f2d2b"
+          stroke-width="4"
+          stroke-linecap="round"
+          pathLength="100"
+          stroke-dasharray="100 120"
+          stroke-dashoffset="0"
+        />
+        <line
+          id="r-xaxis"
+          x1="250"
+          y1="900"
+          x2="1740"
+          y2="900"
+          stroke="#1f2d2b"
+          stroke-width="4"
+          stroke-linecap="round"
+          pathLength="100"
+          stroke-dasharray="100 120"
+          stroke-dashoffset="0"
+        />
+        <g id="r-heads">
+          <polygon points="250,352 238,380 262,380" fill="#1f2d2b" />
+          <polygon points="1760,900 1732,888 1732,912" fill="#1f2d2b" />
+        </g>
+        <path id="r-curve" fill="none" stroke="#1f2d2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="" />
+        <g id="r-bars"></g>
+        <path
+          id="r-learn"
+          fill="none"
+          stroke="#1f2d2b"
+          stroke-width="3"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          stroke-dasharray="100 120"
+          stroke-dashoffset="110"
+          pathLength="100"
+          d=""
+        />
+        <g id="r-dots"></g>
+      </g>
+
+      <!-- Home: the valley with the fog gone -->
+      <g id="r-land">
+        <g id="r-mid" opacity="0">
+          <path
+            fill="url(#r-dot-mid)"
+            d="M-40 610 L200 528 L380 586 L600 506 L820 600 L1000 548 L1200 612 L1400 524 L1650 594 L1960 532 L1960 1120 L-40 1120 Z"
+          />
+        </g>
+        <path id="r-fill" fill="url(#r-dot-near)" opacity="0" d="" />
+        <path
+          id="r-half-l"
+          fill="none"
+          stroke="#1f2d2b"
+          stroke-width="4"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          pathLength="100"
+          stroke-dasharray="100 120"
+          stroke-dashoffset="110"
+          d=""
+        />
+        <path
+          id="r-half-r"
+          fill="none"
+          stroke="#1f2d2b"
+          stroke-width="4"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          pathLength="100"
+          stroke-dasharray="100 120"
+          stroke-dashoffset="110"
+          d=""
+        />
+        <g id="r-flag">
+          <line
+            id="r-pole"
+            x1="1052"
+            y1="900"
+            x2="1052"
+            y2="792"
+            stroke="#1f2d2b"
+            stroke-width="5"
+            stroke-linecap="round"
+            pathLength="100"
+            stroke-dasharray="100 120"
+            stroke-dashoffset="110"
+          />
+          <polygon id="r-pennant" points="1054,794 1120,811 1054,828" fill="#e2490f" />
+        </g>
+        <g id="r-hiker" transform="translate(990 900)">
+          <g id="r-hiker-body">
+            <line x1="0" y1="-50" x2="-12" y2="0" stroke="#1f2d2b" stroke-width="8" stroke-linecap="round" />
+            <line x1="0" y1="-50" x2="12" y2="0" stroke="#1f2d2b" stroke-width="8" stroke-linecap="round" />
+            <line x1="22" y1="-74" x2="34" y2="0" stroke="#1f2d2b" stroke-width="4" stroke-linecap="round" />
+            <rect x="-31" y="-100" width="20" height="42" rx="6" fill="#1f2d2b" />
+            <rect x="-14" y="-102" width="28" height="56" rx="12" fill="#e2490f" />
+            <line x1="5" y1="-90" x2="22" y2="-74" stroke="#e2490f" stroke-width="8" stroke-linecap="round" />
+            <circle cx="2" cy="-118" r="14" fill="#e2490f" />
+            <path d="M-10 -124 Q2 -142 14 -124 Z" fill="#1f2d2b" />
+            <line x1="-15" y1="-124" x2="20" y2="-124" stroke="#1f2d2b" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Axis labels carried over from the graph scene -->
+    <div id="r-ylab" class="clip label" data-start="0" data-duration="5.2" data-track-index="3" style="left: 274px; top: 340px">
+      <span class="in">how wrong</span>
+    </div>
+    <div id="r-xlab" class="clip label right" data-start="0" data-duration="1.0" data-track-index="4" style="left: 1722px; top: 842px">
+      <span class="in">the guess</span>
+    </div>
+    <div id="r-steps" class="clip label right" data-start="1.9" data-duration="3.3" data-track-index="4" style="left: 1722px; top: 842px">
+      <span class="in">steps</span>
+    </div>
+
+    <div id="r-nums" class="clip" data-start="1.8" data-duration="3.4" data-track-index="5" style="position: absolute; inset: 0">
+      <div class="num" style="left: 420px">start</div>
+      <div class="num" style="left: 546px">1</div>
+      <div class="num" style="left: 672px">2</div>
+      <div class="num" style="left: 798px">3</div>
+      <div class="num" style="left: 924px">4</div>
+      <div class="num" style="left: 1050px">5</div>
+      <div class="num" style="left: 1176px">6</div>
+      <div class="num" style="left: 1302px">7</div>
+      <div class="num" style="left: 1428px">8</div>
+      <div class="num" style="left: 1554px">9</div>
+    </div>
+
+    <div id="r-l14" class="clip line" data-start="0.3" data-duration="4.4" data-track-index="1">
+      <div class="in">
+        <span class="w">Every</span> <span class="w">step,</span> <span class="w">the</span> <span class="w">guess</span>
+        <span class="w">gets</span> <span class="w">a</span> <span class="w">little</span> <span class="w hl">less</span>
+        <span class="w hl">wrong.</span>
+      </div>
+    </div>
+
+    <div id="r-e1" class="clip end" data-start="6.6" data-duration="5.4" data-track-index="1" style="top: 150px">
+      <span class="w">Feel</span> <span class="w">the</span> <span class="w hl">slope.</span>
+    </div>
+    <div id="r-e2" class="clip end" data-start="7.0" data-duration="5.0" data-track-index="2" style="top: 238px">
+      <span class="w">Step</span> <span class="w">downhill.</span>
+    </div>
+    <div id="r-e3" class="clip end" data-start="7.4" data-duration="4.6" data-track-index="6" style="top: 326px">
+      <span class="w">Repeat.</span>
+    </div>
+    <div id="r-rule" class="clip rule" data-start="8.2" data-duration="3.8" data-track-index="7">
+      <span class="w">new</span> <span class="w">guess</span> <span class="w">=</span> <span class="w">old</span>
+      <span class="w">guess</span> <span class="w">−</span> <span class="w">step</span> <span class="w">size</span>
+      <span class="w">×</span> <span class="w hl">slope</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const INK = "#1f2d2b";
+      const ACC = "#e2490f";
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (id) => document.getElementById(id);
+
+      // ---- One data module (same as the other scenes) ----
+      const X = (g) => 990 + 175 * g;
+      const Y = (g) => 900 - 30 * g * g;
+      const G = [-3];
+      for (let i = 0; i < 9; i++) G.push(G[i] - 0.15 * 2 * G[i]);
+      const F = G.map((g) => g * g); // how wrong at each step
+
+      const pts = (a, b, n) => {
+        const p = [];
+        for (let i = 0; i <= n; i++) {
+          const g = a + ((b - a) * i) / n;
+          p.push([X(g), Y(g)]);
+        }
+        return p;
+      };
+      const toD = (p) => p.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
+      $("r-curve").setAttribute("d", toD(pts(-4, 4, 160)));
+
+      // Chart: step n sits at x = 420 + 126 n, height = how wrong (scaled 1.6x).
+      const BX = (n) => 420 + 126 * n;
+      const BY = (n) => 900 - 48 * F[n];
+      const bars = [];
+      const dots = [];
+      for (let n = 0; n < 10; n++) {
+        const r = document.createElementNS(NS, "rect");
+        r.setAttribute("id", "r-bar-" + n);
+        r.setAttribute("x", (BX(n) - 20).toFixed(1));
+        r.setAttribute("width", "40");
+        r.setAttribute("y", "900");
+        r.setAttribute("height", "0");
+        r.setAttribute("fill", INK);
+        r.setAttribute("fill-opacity", "0.8");
+        $("r-bars").appendChild(r);
+        bars.push(r);
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("id", "r-dot-" + n);
+        c.setAttribute("r", n === 9 ? "14" : "9");
+        c.setAttribute("fill", n === 9 ? ACC : INK);
+        $("r-dots").appendChild(c);
+        dots.push(c);
+      }
+      $("r-learn").setAttribute("d", toD(F.map((_, n) => [BX(n), BY(n)])));
+
+      // Landscape for the last shot: the valley drawn from its floor outward.
+      const leftOuter = pts(-4, -4.5, 10).concat([[165, 272], [128, 286], [80, 330], [30, 362], [-40, 384]]);
+      const rightOuter = pts(4, 4.5, 10).concat([[1812, 276], [1850, 290], [1892, 330], [1960, 356]]);
+      $("r-half-l").setAttribute("d", toD(pts(0, -4, 80).concat(leftOuter.slice(1))));
+      $("r-half-r").setAttribute("d", toD(pts(0, 4, 80).concat(rightOuter.slice(1))));
+      const fill = leftOuter
+        .slice()
+        .reverse()
+        .concat(pts(-4, 4, 160).slice(1), rightOuter.slice(1), [[1960, 1120], [-40, 1120]]);
+      $("r-fill").setAttribute("d", toD(fill) + "Z");
+
+      // ---- Things computed from time: dots slide into a row and grow bars ----
+      const io3 = gsap.parseEase("power3.inOut");
+      const io2 = gsap.parseEase("power2.inOut");
+      const o2 = gsap.parseEase("power2.out");
+      const i3 = gsap.parseEase("power3.in");
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+      function render(t) {
+        for (let n = 0; n < 10; n++) {
+          const slide = io3(clamp01((t - (0.4 + 0.04 * n)) / 1.0));
+          let x = X(G[n]) + (BX(n) - X(G[n])) * slide;
+          let y = Y(G[n]) + (BY(n) - Y(G[n])) * slide;
+          const grow = o2(clamp01((t - (1.3 + 0.05 * n)) / 0.5));
+          const drop = i3(clamp01((t - (4.6 + 0.03 * n)) / 0.35));
+          const h = (900 - BY(n)) * grow * (1 - drop);
+          bars[n].setAttribute("y", (900 - h).toFixed(2));
+          bars[n].setAttribute("height", h.toFixed(2));
+          if (n < 9) {
+            y = y + (900 - y) * drop;
+            const op = (0.45 + 0.55 * slide) * (1 - drop);
+            dots[n].setAttribute("opacity", op.toFixed(3));
+          } else {
+            // The walker's dot runs to the valley floor, then becomes the hiker.
+            const home = io2(clamp01((t - 4.8) / 0.7));
+            x = x + (990 - x) * home;
+            y = y + (900 - y) * home;
+          }
+          dots[n].setAttribute("cx", x.toFixed(2));
+          dots[n].setAttribute("cy", y.toFixed(2));
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const drive = { t: 0 };
+      tl.to(drive, { t: 12, duration: 12, ease: "none", onUpdate: () => render(drive.t) }, 0);
+
+      const wordsIn = (sel, at, step = 0.067) =>
+        tl.fromTo(
+          sel + " .w",
+          { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: step, ease: "power2.out" },
+          at,
+        );
+      const fadeOut = (sel, at, dur = 0.2) =>
+        tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: dur, ease: "power2.in", immediateRender: false }, at);
+
+      // The curve gives way to the chart.
+      tl.fromTo("#r-curve", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 0.2);
+      fadeOut("#r-xlab .in", 0.75);
+      tl.fromTo("#r-steps .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 1.9);
+      tl.fromTo("#r-nums .num", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.03 }, 1.8);
+      tl.fromTo("#r-learn", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 2.4);
+
+      wordsIn("#r-l14", 0.3);
+      fadeOut("#r-l14 .in", 4.5, 0.18);
+
+      // Clear the chart.
+      tl.fromTo("#r-learn", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 4.6);
+      tl.fromTo("#r-nums", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 4.6);
+      fadeOut("#r-steps .in", 4.7);
+      fadeOut("#r-ylab .in", 4.7);
+      tl.fromTo(["#r-yaxis", "#r-xaxis"], { strokeDashoffset: 0 }, { strokeDashoffset: 110, duration: 0.5, ease: "power2.in" }, 4.7);
+      tl.fromTo("#r-heads", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 4.75);
+
+      // Back home: the valley prints in around the dot.
+      tl.fromTo(["#r-half-l", "#r-half-r"], { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, 5.3);
+      tl.fromTo("#r-fill", { opacity: 0, x: 4 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 5.6);
+      tl.fromTo("#r-mid", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.7);
+      gsap.set("#r-hiker-body", { svgOrigin: "0 0" });
+      tl.fromTo("#r-hiker-body", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 6.0);
+      tl.fromTo("#r-dot-9", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 6.05);
+      tl.fromTo("#r-pole", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 6.3);
+      tl.fromTo("#r-pennant", { scaleX: 0, svgOrigin: "1054 811" }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 6.55);
+
+      // The one idea, then the rule behind it.
+      wordsIn("#r-e1", 6.6, 0.09);
+      wordsIn("#r-e2", 7.0, 0.09);
+      wordsIn("#r-e3", 7.4, 0.09);
+      tl.fromTo(
+        "#r-rule .w",
+        { opacity: 0, color: "#a9b4b0" },
+        { opacity: 1, color: (i, el) => (el.classList.contains("hl") ? ACC : INK), duration: 0.25, stagger: 0.08, ease: "power1.out" },
+        8.2,
+      );
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["recap"] = tl;
+    })();
+  </script>
+</template>
